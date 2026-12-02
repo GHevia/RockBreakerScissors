@@ -58,7 +58,7 @@ struct LevelDefinition {
 
     var isTutorial: Bool { (1...10).contains(levelNumber) }
 
-    var allowsScissorsBeforeFirstShot: Bool { (1...5).contains(levelNumber) }
+    var allowsScissorsWithAmmo: Bool { (1...5).contains(levelNumber) }
 
     init(
         levelNumber: Int,
@@ -160,8 +160,8 @@ enum LevelLibrary {
         launchSpeed: 100,
         launchedRockRadius: 22,
         initialObjects: [
-            InitialObjectDefinition(type: .scissors, xPercent: 0.2, yPercent: 0.72, angleDegrees: 0, speed: 100, radius: 22),
-            InitialObjectDefinition(type: .paper, xPercent: 0.65, yPercent: 0.72, angleDegrees: 0, speed: 0, radius: 22)
+            InitialObjectDefinition(type: .scissors, xPercent: 0.12, yPercent: 0.72, angleDegrees: 0, speed: 100, radius: 22),
+            InitialObjectDefinition(type: .paper, xPercent: 0.88, yPercent: 0.72, angleDegrees: 0, speed: 0, radius: 22)
         ]
     )
 
@@ -348,12 +348,12 @@ enum LevelLibrary {
         launchSpeed: 142,
         launchedRockRadius: 22,
         initialObjects: [
-            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.24, angleDegrees: 0, speed: 142, radius: 22),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.24, yPercent: 0.44, angleDegrees: 0, speed: 142, radius: 22),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.64, angleDegrees: 0, speed: 142, radius: 22),
-            InitialObjectDefinition(type: .paper, xPercent: 0.82, yPercent: 0.34, angleDegrees: 180, speed: 142, radius: 22),
-            InitialObjectDefinition(type: .paper, xPercent: 0.76, yPercent: 0.56, angleDegrees: 180, speed: 142, radius: 22),
-            InitialObjectDefinition(type: .paper, xPercent: 0.82, yPercent: 0.78, angleDegrees: 180, speed: 142, radius: 22)
+            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.18, angleDegrees: 0, speed: 142, radius: 22),
+            InitialObjectDefinition(type: .paper, xPercent: 0.82, yPercent: 0.31, angleDegrees: 180, speed: 142, radius: 22),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.44, angleDegrees: 0, speed: 142, radius: 22),
+            InitialObjectDefinition(type: .paper, xPercent: 0.82, yPercent: 0.57, angleDegrees: 180, speed: 142, radius: 22),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.7, angleDegrees: 0, speed: 142, radius: 22),
+            InitialObjectDefinition(type: .paper, xPercent: 0.82, yPercent: 0.83, angleDegrees: 180, speed: 142, radius: 22)
         ]
     )
 
@@ -410,15 +410,16 @@ enum LevelLibrary {
         ]
     )
 
+    // Paper waits below the scissors lanes, allowing time to aim a delivery shot.
     static let level24 = LevelDefinition(
         levelNumber: 24,
         startingAmmo: 8,
         launchSpeed: 162,
         launchedRockRadius: 22,
         initialObjects: [
-            InitialObjectDefinition(type: .scissors, xPercent: 0.28, yPercent: 0.55, angleDegrees: 0, speed: 162, radius: 22),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.72, angleDegrees: 0, speed: 162, radius: 22),
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.3, angleDegrees: 35, speed: 162, radius: 22)
+            InitialObjectDefinition(type: .scissors, xPercent: 0.25, yPercent: 0.56, angleDegrees: 0, speed: 162, radius: 22),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.75, yPercent: 0.8, angleDegrees: 180, speed: 162, radius: 22),
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.25, angleDegrees: 0, speed: 0, radius: 22)
         ]
     )
 
@@ -428,9 +429,10 @@ enum LevelLibrary {
         launchSpeed: 166,
         launchedRockRadius: 22,
         initialObjects: [
-            InitialObjectDefinition(type: .scissors, xPercent: 0.25, yPercent: 0.55, angleDegrees: 0, speed: 166, radius: 22),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.75, yPercent: 0.78, angleDegrees: 180, speed: 166, radius: 22),
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.3, angleDegrees: 35, speed: 166, radius: 22)
+            InitialObjectDefinition(type: .paper, xPercent: 0.23, yPercent: 0.72, angleDegrees: 90, speed: 166, radius: 22),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.5, yPercent: 0.4, angleDegrees: -90, speed: 166, radius: 22),
+            InitialObjectDefinition(type: .paper, xPercent: 0.77, yPercent: 0.25, angleDegrees: 90, speed: 166, radius: 22),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.77, yPercent: 0.85, angleDegrees: 90, speed: 166, radius: 22)
         ]
     )
 
@@ -440,11 +442,11 @@ enum LevelLibrary {
         launchSpeed: 165,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.24, angleDegrees: 25, speed: 165, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.3, angleDegrees: 155, speed: 165, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.7, angleDegrees: 335, speed: 165, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.82, angleDegrees: 205, speed: 165, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.54, angleDegrees: 90, speed: 165, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.24, angleDegrees: 81, speed: 165, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.3, angleDegrees: 123, speed: 165, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.7, angleDegrees: 155, speed: 165, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.82, angleDegrees: -52, speed: 165, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.54, angleDegrees: 70, speed: 165, radius: 18)
         ],
         introMessage: "Smaller targets need more careful aim. Keep your scissors alive until the paper is gone."
     )
@@ -455,11 +457,11 @@ enum LevelLibrary {
         launchSpeed: 167,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.16, yPercent: 0.24, angleDegrees: 0, speed: 167, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.84, yPercent: 0.3, angleDegrees: 180, speed: 167, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.58, angleDegrees: 0, speed: 167, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.66, angleDegrees: 180, speed: 167, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.84, angleDegrees: 270, speed: 167, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.16, yPercent: 0.24, angleDegrees: 102, speed: 167, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.84, yPercent: 0.3, angleDegrees: 170, speed: 167, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.58, angleDegrees: -92, speed: 167, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.66, angleDegrees: -122, speed: 167, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.84, angleDegrees: -13, speed: 167, radius: 18)
         ]
     )
 
@@ -469,11 +471,11 @@ enum LevelLibrary {
         launchSpeed: 169,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.2, angleDegrees: 45, speed: 169, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.26, angleDegrees: 135, speed: 169, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.54, angleDegrees: 315, speed: 169, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.64, angleDegrees: 225, speed: 169, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.86, angleDegrees: 0, speed: 169, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.2, angleDegrees: -34, speed: 169, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.26, angleDegrees: -72, speed: 169, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.54, angleDegrees: -164, speed: 169, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.64, angleDegrees: 179, speed: 169, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.86, angleDegrees: 85, speed: 169, radius: 18),
             InitialObjectDefinition(type: .scissors, xPercent: 0.7, yPercent: 0.86, angleDegrees: 0, speed: 169, radius: 18)
         ]
     )
@@ -484,10 +486,10 @@ enum LevelLibrary {
         launchSpeed: 171,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.24, angleDegrees: 25, speed: 171, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.3, angleDegrees: 155, speed: 171, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.72, angleDegrees: 335, speed: 171, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.82, angleDegrees: 205, speed: 171, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.24, angleDegrees: 130, speed: 171, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.3, angleDegrees: -163, speed: 171, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.72, angleDegrees: -10, speed: 171, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.82, angleDegrees: 11, speed: 171, radius: 18)
         ]
     )
 
@@ -595,11 +597,11 @@ enum LevelLibrary {
         launchSpeed: 182,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.5, angleDegrees: 90, speed: 182, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.25, yPercent: 0.75, angleDegrees: -60, speed: 182, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.75, yPercent: 0.75, angleDegrees: 240, speed: 182, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.5, angleDegrees: 90, speed: 182, radius: 18),
-            InitialObjectDefinition(type: .rock, xPercent: 0.8, yPercent: 0.5, angleDegrees: 90, speed: 182, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.5, angleDegrees: 159, speed: 182, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.25, yPercent: 0.75, angleDegrees: 56, speed: 182, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.75, yPercent: 0.75, angleDegrees: -120, speed: 182, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.5, angleDegrees: -70, speed: 182, radius: 18),
+            InitialObjectDefinition(type: .rock, xPercent: 0.8, yPercent: 0.5, angleDegrees: 65, speed: 182, radius: 18)
         ]
     )
 
@@ -626,18 +628,18 @@ enum LevelLibrary {
         launchSpeed: 186,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .rock, xPercent: 0.1, yPercent: 0.2, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.1, yPercent: 0.4, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .rock, xPercent: 0.3, yPercent: 0.2, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.4, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.5, yPercent: 0.6, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.8, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.7, yPercent: 0.6, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.7, yPercent: 0.8, angleDegrees: 0, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.1, yPercent: 0.95, angleDegrees: 90, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.3, yPercent: 0.95, angleDegrees: 90, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.1, yPercent: 0.75, angleDegrees: -90, speed: 186, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.3, yPercent: 0.75, angleDegrees: -90, speed: 186, radius: 18)
+            InitialObjectDefinition(type: .rock, xPercent: 0.1, yPercent: 0.2, angleDegrees: -173, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.1, yPercent: 0.4, angleDegrees: -28, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .rock, xPercent: 0.3, yPercent: 0.2, angleDegrees: 56, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.4, angleDegrees: 26, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.5, yPercent: 0.6, angleDegrees: -89, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.8, angleDegrees: 110, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.7, yPercent: 0.6, angleDegrees: -110, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.7, yPercent: 0.8, angleDegrees: 16, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.1, yPercent: 0.95, angleDegrees: -141, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.3, yPercent: 0.95, angleDegrees: 88, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.1, yPercent: 0.75, angleDegrees: -16, speed: 186, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.3, yPercent: 0.75, angleDegrees: -2, speed: 186, radius: 18)
         ]
     )
 
@@ -647,11 +649,11 @@ enum LevelLibrary {
         launchSpeed: 188,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.18, angleDegrees: 90, speed: 188, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.32, angleDegrees: 20, speed: 188, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.38, angleDegrees: 160, speed: 188, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.78, angleDegrees: 340, speed: 188, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.84, angleDegrees: 200, speed: 188, radius: 18)
+            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.18, angleDegrees: 74, speed: 188, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.32, angleDegrees: -18, speed: 188, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.38, angleDegrees: -124, speed: 188, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.78, angleDegrees: 74, speed: 188, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.84, angleDegrees: -7, speed: 188, radius: 18)
         ]
     )
 
@@ -661,11 +663,11 @@ enum LevelLibrary {
         launchSpeed: 190,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .rock, xPercent: 0.18, yPercent: 0.86, angleDegrees: 0, speed: 190, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.24, angleDegrees: 20, speed: 190, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.3, angleDegrees: 160, speed: 190, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.7, angleDegrees: 340, speed: 190, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.74, yPercent: 0.78, angleDegrees: 200, speed: 190, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.86, angleDegrees: -147, speed: 190, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.24, angleDegrees: 143, speed: 190, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.3, angleDegrees: -53, speed: 190, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.7, angleDegrees: 147, speed: 190, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.74, yPercent: 0.78, angleDegrees: 141, speed: 190, radius: 18)
         ]
     )
 
@@ -675,11 +677,11 @@ enum LevelLibrary {
         launchSpeed: 192,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .rock, xPercent: 0.85, yPercent: 0.18, angleDegrees: 90, speed: 192, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.22, angleDegrees: 35, speed: 192, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.28, angleDegrees: 145, speed: 192, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.72, angleDegrees: 325, speed: 192, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.82, angleDegrees: 215, speed: 192, radius: 18)
+            InitialObjectDefinition(type: .rock, xPercent: 0.85, yPercent: 0.18, angleDegrees: 129, speed: 192, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.22, angleDegrees: -70, speed: 192, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.28, angleDegrees: -138, speed: 192, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.72, angleDegrees: 161, speed: 192, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.82, angleDegrees: -55, speed: 192, radius: 18)
         ]
     )
 
@@ -704,11 +706,11 @@ enum LevelLibrary {
         launchSpeed: 196,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .rock, xPercent: 0.16, yPercent: 0.24, angleDegrees: 0, speed: 196, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.36, yPercent: 0.38, angleDegrees: 0, speed: 196, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.58, yPercent: 0.52, angleDegrees: 0, speed: 196, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.78, yPercent: 0.66, angleDegrees: 0, speed: 196, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.26, yPercent: 0.82, angleDegrees: 0, speed: 196, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.22, angleDegrees: 90, speed: 196, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.4, yPercent: 0.45, angleDegrees: -90, speed: 196, radius: 18),
+            InitialObjectDefinition(type: .rock, xPercent: 0.68, yPercent: 0.28, angleDegrees: 90, speed: 196, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.84, yPercent: 0.76, angleDegrees: -90, speed: 196, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.82, angleDegrees: 90, speed: 196, radius: 18)
         ]
     )
 
@@ -718,11 +720,11 @@ enum LevelLibrary {
         launchSpeed: 198,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.5, angleDegrees: 90, speed: 198, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.25, yPercent: 0.75, angleDegrees: -60, speed: 198, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.75, yPercent: 0.75, angleDegrees: 240, speed: 198, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.5, angleDegrees: 90, speed: 198, radius: 18),
-            InitialObjectDefinition(type: .rock, xPercent: 0.8, yPercent: 0.5, angleDegrees: 90, speed: 198, radius: 18)
+            InitialObjectDefinition(type: .rock, xPercent: 0.18, yPercent: 0.2, angleDegrees: 0, speed: 0, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.35, yPercent: 0.4, angleDegrees: 0, speed: 198, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.75, yPercent: 0.6, angleDegrees: 180, speed: 198, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.25, yPercent: 0.8, angleDegrees: 0, speed: 0, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.86, angleDegrees: 180, speed: 198, radius: 18)
         ]
     )
 
@@ -856,8 +858,8 @@ enum LevelLibrary {
         launchSpeed: 204,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.24, angleDegrees: 0, speed: 204, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.3, angleDegrees: 180, speed: 204, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.22, angleDegrees: 0, speed: 204, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.31, angleDegrees: 180, speed: 204, radius: 18),
             InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.64, angleDegrees: 0, speed: 204, radius: 18),
             InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.76, angleDegrees: 180, speed: 204, radius: 18),
             InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.88, angleDegrees: 270, speed: 204, radius: 18)
@@ -891,12 +893,12 @@ enum LevelLibrary {
         launchSpeed: 208,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.2, angleDegrees: 45, speed: 208, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.26, angleDegrees: 135, speed: 208, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.54, angleDegrees: 315, speed: 208, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.64, angleDegrees: 225, speed: 208, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.86, angleDegrees: 0, speed: 208, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.7, yPercent: 0.86, angleDegrees: 0, speed: 208, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.2, angleDegrees: -145, speed: 208, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.26, angleDegrees: 118, speed: 208, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.54, angleDegrees: 57, speed: 208, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.64, angleDegrees: -7, speed: 208, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.86, angleDegrees: 115, speed: 208, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.7, yPercent: 0.86, angleDegrees: -111, speed: 208, radius: 18)
         ]
     )
 
@@ -1030,10 +1032,10 @@ enum LevelLibrary {
         launchSpeed: 216,
         launchedRockRadius: 18,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.3, angleDegrees: 25, speed: 216, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.36, angleDegrees: 155, speed: 216, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.74, angleDegrees: 335, speed: 216, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.7, yPercent: 0.8, angleDegrees: 205, speed: 216, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.3, angleDegrees: -168, speed: 216, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.36, angleDegrees: -135, speed: 216, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.3, yPercent: 0.74, angleDegrees: -58, speed: 216, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.7, yPercent: 0.8, angleDegrees: 161, speed: 216, radius: 18)
         ]
     )
 
@@ -1109,10 +1111,10 @@ enum LevelLibrary {
         launchSpeed: 218,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.28, angleDegrees: 20, speed: 218, radius: 26),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.34, angleDegrees: 160, speed: 218, radius: 26),
-            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.78, angleDegrees: 340, speed: 218, radius: 26),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.84, angleDegrees: 200, speed: 218, radius: 26)
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.28, angleDegrees: -30, speed: 218, radius: 26),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.34, angleDegrees: 178, speed: 218, radius: 26),
+            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.78, angleDegrees: 159, speed: 218, radius: 26),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.84, angleDegrees: -80, speed: 218, radius: 26)
         ],
         walls: [
             ArenaWallDefinition(xPercent: 0.5, yPercent: 0.54, widthPercent: 0.42, heightPercent: 0.06)
@@ -1176,42 +1178,40 @@ enum LevelLibrary {
         ]
     )
 
+    // Oversized stationary targets make the much smaller delivery rocks matter.
     static let level75 = LevelDefinition(
         levelNumber: 75,
-        startingAmmo: 5,
+        startingAmmo: 4,
         launchSpeed: 228,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.2, angleDegrees: 45, speed: 228, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.26, angleDegrees: 135, speed: 228, radius: 26),
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.56, angleDegrees: 315, speed: 228, radius: 24),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.68, angleDegrees: 225, speed: 228, radius: 16),
-            InitialObjectDefinition(type: .paper, xPercent: 0.48, yPercent: 0.86, angleDegrees: 0, speed: 0, radius: 22)
+            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.8, angleDegrees: 0, speed: 0, radius: 48),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.8, angleDegrees: 0, speed: 0, radius: 48)
         ]
     )
 
     static let level76 = LevelDefinition(
         levelNumber: 76,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 220,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.26, angleDegrees: 25, speed: 220, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.32, angleDegrees: 155, speed: 220, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.26, yPercent: 0.76, angleDegrees: 335, speed: 220, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.74, yPercent: 0.82, angleDegrees: 205, speed: 220, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.22, yPercent: 0.26, angleDegrees: -146, speed: 220, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.32, angleDegrees: 68, speed: 220, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.26, yPercent: 0.76, angleDegrees: 120, speed: 220, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.74, yPercent: 0.82, angleDegrees: -119, speed: 220, radius: 18)
         ],
-        introMessage: "Fewer shots now. Let scissors clear paper, then make your rocks count."
+        introMessage: "Only three shots now. Let scissors clear paper, then make your rocks count."
     )
 
     static let level77 = LevelDefinition(
         levelNumber: 77,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 222,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.24, angleDegrees: 0, speed: 222, radius: 17),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.3, angleDegrees: 180, speed: 222, radius: 17),
+            InitialObjectDefinition(type: .paper, xPercent: 0.18, yPercent: 0.21, angleDegrees: 0, speed: 222, radius: 17),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.31, angleDegrees: 180, speed: 222, radius: 17),
             InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.74, angleDegrees: 0, speed: 222, radius: 17),
             InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.82, angleDegrees: 180, speed: 222, radius: 17),
             InitialObjectDefinition(type: .paper, xPercent: 0.62, yPercent: 0.56, angleDegrees: 90, speed: 190, radius: 17)
@@ -1223,7 +1223,7 @@ enum LevelLibrary {
 
     static let level78 = LevelDefinition(
         levelNumber: 78,
-        startingAmmo: 4,
+        startingAmmo: 2,
         launchSpeed: 224,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1237,20 +1237,20 @@ enum LevelLibrary {
 
     static let level79 = LevelDefinition(
         levelNumber: 79,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 226,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.3, angleDegrees: 20, speed: 226, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.36, angleDegrees: 160, speed: 226, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.78, angleDegrees: 340, speed: 226, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.84, angleDegrees: 200, speed: 226, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.3, angleDegrees: 1, speed: 226, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.36, angleDegrees: 50, speed: 226, radius: 18),
+            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.78, angleDegrees: -131, speed: 226, radius: 18),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.84, angleDegrees: -178, speed: 226, radius: 18)
         ]
     )
 
     static let level80 = LevelDefinition(
         levelNumber: 80,
-        startingAmmo: 4,
+        startingAmmo: 2,
         launchSpeed: 228,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1269,7 +1269,7 @@ enum LevelLibrary {
 
     static let level81 = LevelDefinition(
         levelNumber: 81,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 230,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1288,7 +1288,7 @@ enum LevelLibrary {
 
     static let level82 = LevelDefinition(
         levelNumber: 82,
-        startingAmmo: 4,
+        startingAmmo: 2,
         launchSpeed: 232,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1307,7 +1307,7 @@ enum LevelLibrary {
 
     static let level83 = LevelDefinition(
         levelNumber: 83,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 234,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1318,14 +1318,14 @@ enum LevelLibrary {
             InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.22, angleDegrees: 90, speed: 152, radius: 14)
         ],
         walls: [
-            ArenaWallDefinition(xPercent: 0.42, yPercent: 0.5, widthPercent: 0.08, heightPercent: 0.5),
-            ArenaWallDefinition(xPercent: 0.58, yPercent: 0.5, widthPercent: 0.08, heightPercent: 0.5)
+            ArenaWallDefinition(xPercent: 0.40, yPercent: 0.5, widthPercent: 0.08, heightPercent: 0.5),
+            ArenaWallDefinition(xPercent: 0.60, yPercent: 0.5, widthPercent: 0.08, heightPercent: 0.5)
         ]
     )
 
     static let level84 = LevelDefinition(
         levelNumber: 84,
-        startingAmmo: 4,
+        startingAmmo: 2,
         launchSpeed: 236,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1344,7 +1344,7 @@ enum LevelLibrary {
 
     static let level85 = LevelDefinition(
         levelNumber: 85,
-        startingAmmo: 4,
+        startingAmmo: 2,
         launchSpeed: 238,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1363,7 +1363,7 @@ enum LevelLibrary {
 
     static let level86 = LevelDefinition(
         levelNumber: 86,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 235,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1380,7 +1380,7 @@ enum LevelLibrary {
 
     static let level87 = LevelDefinition(
         levelNumber: 87,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 237,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1398,7 +1398,7 @@ enum LevelLibrary {
 
     static let level88 = LevelDefinition(
         levelNumber: 88,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 239,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1414,7 +1414,7 @@ enum LevelLibrary {
 
     static let level89 = LevelDefinition(
         levelNumber: 89,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 241,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1434,23 +1434,23 @@ enum LevelLibrary {
 
     static let level90 = LevelDefinition(
         levelNumber: 90,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 243,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.12, yPercent: 0.24, angleDegrees: 31, speed: 243, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.28, yPercent: 0.36, angleDegrees: 149, speed: 243, radius: 14),
-            InitialObjectDefinition(type: .paper, xPercent: 0.48, yPercent: 0.28, angleDegrees: 287, speed: 225, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.68, yPercent: 0.52, angleDegrees: 205, speed: 225, radius: 14),
-            InitialObjectDefinition(type: .paper, xPercent: 0.86, yPercent: 0.76, angleDegrees: 118, speed: 208, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.38, yPercent: 0.84, angleDegrees: 351, speed: 208, radius: 14),
-            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.62, angleDegrees: 90, speed: 158, radius: 14)
+            InitialObjectDefinition(type: .paper, xPercent: 0.12, yPercent: 0.24, angleDegrees: -92, speed: 243, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.28, yPercent: 0.36, angleDegrees: 3, speed: 243, radius: 14),
+            InitialObjectDefinition(type: .paper, xPercent: 0.48, yPercent: 0.28, angleDegrees: 157, speed: 225, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.68, yPercent: 0.52, angleDegrees: 117, speed: 225, radius: 14),
+            InitialObjectDefinition(type: .paper, xPercent: 0.86, yPercent: 0.76, angleDegrees: 87, speed: 208, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.38, yPercent: 0.84, angleDegrees: -29, speed: 208, radius: 14),
+            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.62, angleDegrees: 20, speed: 158, radius: 14)
         ]
     )
 
     static let level91 = LevelDefinition(
         levelNumber: 91,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 245,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1469,7 +1469,7 @@ enum LevelLibrary {
 
     static let level92 = LevelDefinition(
         levelNumber: 92,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 247,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1488,23 +1488,23 @@ enum LevelLibrary {
 
     static let level93 = LevelDefinition(
         levelNumber: 93,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 249,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.14, yPercent: 0.26, angleDegrees: 17, speed: 249, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.86, yPercent: 0.32, angleDegrees: 163, speed: 249, radius: 14),
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.8, angleDegrees: 343, speed: 249, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.78, angleDegrees: 197, speed: 249, radius: 14),
-            InitialObjectDefinition(type: .paper, xPercent: 0.44, yPercent: 0.56, angleDegrees: 91, speed: 213, radius: 20),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.62, yPercent: 0.6, angleDegrees: 269, speed: 213, radius: 14),
-            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.22, angleDegrees: 90, speed: 162, radius: 14)
+            InitialObjectDefinition(type: .paper, xPercent: 0.14, yPercent: 0.26, angleDegrees: -3, speed: 249, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.86, yPercent: 0.32, angleDegrees: -179, speed: 249, radius: 14),
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.8, angleDegrees: 128, speed: 249, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.78, angleDegrees: -144, speed: 249, radius: 14),
+            InitialObjectDefinition(type: .paper, xPercent: 0.44, yPercent: 0.56, angleDegrees: 110, speed: 213, radius: 20),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.62, yPercent: 0.6, angleDegrees: 99, speed: 213, radius: 14),
+            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.22, angleDegrees: 124, speed: 162, radius: 14)
         ]
     )
 
     static let level94 = LevelDefinition(
         levelNumber: 94,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 251,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1523,14 +1523,14 @@ enum LevelLibrary {
 
     static let level95 = LevelDefinition(
         levelNumber: 95,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 253,
         launchedRockRadius: 16,
         initialObjects: [
             InitialObjectDefinition(type: .paper, xPercent: 0.16, yPercent: 0.22, angleDegrees: 45, speed: 253, radius: 14),
             InitialObjectDefinition(type: .scissors, xPercent: 0.84, yPercent: 0.28, angleDegrees: 135, speed: 253, radius: 14),
             InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.58, angleDegrees: 315, speed: 253, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.78, yPercent: 0.68, angleDegrees: 225, speed: 253, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.68, angleDegrees: 225, speed: 253, radius: 14),
             InitialObjectDefinition(type: .paper, xPercent: 0.36, yPercent: 0.86, angleDegrees: 0, speed: 0, radius: 14),
             InitialObjectDefinition(type: .scissors, xPercent: 0.64, yPercent: 0.86, angleDegrees: 0, speed: 0, radius: 14)
         ],
@@ -1543,7 +1543,7 @@ enum LevelLibrary {
 
     static let level96 = LevelDefinition(
         levelNumber: 96,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 250,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1558,12 +1558,12 @@ enum LevelLibrary {
             ArenaWallDefinition(xPercent: 0.34, yPercent: 0.52, widthPercent: 0.08, heightPercent: 0.42),
             ArenaWallDefinition(xPercent: 0.66, yPercent: 0.52, widthPercent: 0.08, heightPercent: 0.42)
         ],
-        introMessage: "The final ten levels combine everything. Take your time and protect the scissors while paper remains."
+        introMessage: "The final five levels combine everything. Take your time and protect the scissors while paper remains."
     )
 
     static let level97 = LevelDefinition(
         levelNumber: 97,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 253,
         launchedRockRadius: 16,
         initialObjects: [
@@ -1583,51 +1583,53 @@ enum LevelLibrary {
 
     static let level98 = LevelDefinition(
         levelNumber: 98,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 256,
         launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.7, angleDegrees: 0, speed: 256, radius: 26),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.24, angleDegrees: 25, speed: 282, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.3, angleDegrees: 155, speed: 282, radius: 14),
-            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.84, angleDegrees: 335, speed: 282, radius: 14),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.84, angleDegrees: 205, speed: 282, radius: 14),
-            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.24, angleDegrees: 90, speed: 256, radius: 14)
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.7, angleDegrees: 35, speed: 256, radius: 26),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.18, yPercent: 0.24, angleDegrees: -36, speed: 282, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.3, angleDegrees: -15, speed: 282, radius: 14),
+            InitialObjectDefinition(type: .paper, xPercent: 0.24, yPercent: 0.84, angleDegrees: -140, speed: 282, radius: 14),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.76, yPercent: 0.84, angleDegrees: -49, speed: 282, radius: 14),
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.24, angleDegrees: 46, speed: 256, radius: 14)
         ],
         walls: [
             ArenaWallDefinition(xPercent: 0.5, yPercent: 0.48, widthPercent: 0.12, heightPercent: 0.3)
         ]
     )
 
+    // Stationary finales require deliberate paper deliveries, not arbitrary early shots.
     static let level99 = LevelDefinition(
         levelNumber: 99,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 240,
-        launchedRockRadius: 22,
+        launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.32, yPercent: 0.75, angleDegrees: 0, speed: 0, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.68, yPercent: 0.75, angleDegrees: 0, speed: 0, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.14, yPercent: 0.75, angleDegrees: 0, speed: 180, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.86, yPercent: 0.75, angleDegrees: 180, speed: 180, radius: 18),
-            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.25, angleDegrees: 0, speed: 0, radius: 18)
-        ],
-        introMessage: "Clear the paper before firing. This is the last practice before the finale."
+            InitialObjectDefinition(type: .paper, xPercent: 0.28, yPercent: 0.8, angleDegrees: 0, speed: 0, radius: 30),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.72, yPercent: 0.8, angleDegrees: 0, speed: 0, radius: 30),
+            InitialObjectDefinition(type: .paper, xPercent: 0.72, yPercent: 0.4, angleDegrees: 0, speed: 0, radius: 20),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.28, yPercent: 0.4, angleDegrees: 0, speed: 0, radius: 20)
+        ]
     )
 
     static let level100 = LevelDefinition(
         levelNumber: 100,
-        startingAmmo: 4,
+        startingAmmo: 3,
         launchSpeed: 260,
-        launchedRockRadius: 22,
+        launchedRockRadius: 16,
         initialObjects: [
-            InitialObjectDefinition(type: .paper, xPercent: 0.35, yPercent: 0.78, angleDegrees: 0, speed: 0, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.65, yPercent: 0.78, angleDegrees: 0, speed: 0, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.15, yPercent: 0.78, angleDegrees: 0, speed: 210, radius: 18),
-            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.5, angleDegrees: 0, speed: 0, radius: 18),
-            InitialObjectDefinition(type: .scissors, xPercent: 0.82, yPercent: 0.5, angleDegrees: 180, speed: 190, radius: 18),
-            InitialObjectDefinition(type: .rock, xPercent: 0.5, yPercent: 0.2, angleDegrees: 0, speed: 0, radius: 18)
+            InitialObjectDefinition(type: .paper, xPercent: 0.2, yPercent: 0.82, angleDegrees: 0, speed: 0, radius: 28),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.5, yPercent: 0.82, angleDegrees: 0, speed: 0, radius: 20),
+            InitialObjectDefinition(type: .paper, xPercent: 0.8, yPercent: 0.82, angleDegrees: 0, speed: 0, radius: 28),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.2, yPercent: 0.45, angleDegrees: 0, speed: 0, radius: 20),
+            InitialObjectDefinition(type: .paper, xPercent: 0.5, yPercent: 0.45, angleDegrees: 0, speed: 0, radius: 24),
+            InitialObjectDefinition(type: .scissors, xPercent: 0.8, yPercent: 0.45, angleDegrees: 0, speed: 0, radius: 20)
         ],
-        introMessage: "Clear the paper before firing. This is the last campaign level. Make every shot count!"
+        walls: [
+            ArenaWallDefinition(xPercent: 0.5, yPercent: 0.63, widthPercent: 0.34, heightPercent: 0.06)
+        ],
+        introMessage: "Final level."
     )
 }
 
@@ -1674,8 +1676,8 @@ extension LevelLibrary {
     /// Rejection sampling leaves room between objects even on a compact 320x252 arena.
     static func modeLevel<R: RandomNumberGenerator>(for mode: GameMode, using generator: inout R) -> LevelDefinition {
         let count = Int.random(in: mode == .bet ? 6...11 : 6...12, using: &generator)
-        var types: [ObjectType] = mode == .bet ? [.rock, .paper, .scissors] : [.paper, .scissors]
-        let choices: [ObjectType] = mode == .bet ? [.rock, .paper, .scissors] : [.paper, .scissors]
+        var types: [ObjectType] = [.rock, .paper, .scissors]
+        let choices: [ObjectType] = [.rock, .paper, .scissors]
         while types.count < count { types.append(choices[Int.random(in: 0..<choices.count, using: &generator)]) }
         types.shuffle(using: &generator)
         var objects: [InitialObjectDefinition] = []
@@ -1689,9 +1691,9 @@ extension LevelLibrary {
             })
             objects.append(InitialObjectDefinition(type: type, xPercent: point.x, yPercent: point.y,
                                                    angleDegrees: CGFloat.random(in: 0..<360, using: &generator),
-                                                   speed: CGFloat.random(in: 80...180, using: &generator), radius: 18))
+                                                   speed: mode == .balance ? 70 : CGFloat.random(in: 80...180, using: &generator), radius: 18))
         }
-        return LevelDefinition(levelNumber: 0, startingAmmo: 0, launchSpeed: 200,
+        return LevelDefinition(levelNumber: 0, startingAmmo: 0, launchSpeed: mode == .balance ? 70 : 200,
                                launchedRockRadius: 18, initialObjects: objects)
     }
 }

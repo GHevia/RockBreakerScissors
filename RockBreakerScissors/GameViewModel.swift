@@ -6,6 +6,7 @@ enum GameMode { case rock, balance, bet }
 final class GameViewModel: ObservableObject {
     enum Phase { case menu, betting, countdown, playing, won, lost }
 
+    @Published var showingRockOptions = false
     @Published private(set) var mode: GameMode = .rock
     @Published private(set) var balanceMissingTypes: [ObjectType] = []
     @Published var balanceTime: TimeInterval = 0
@@ -66,8 +67,8 @@ final class GameViewModel: ObservableObject {
             ]
         case 6:
             return [
-                "From now on, all scissors counts as a loss—even before you fire. You cannot just wait for scissors to eat all the paper: that would be too easy! You may need to fire quickly.",
-                "Keep a rock in play as the last paper disappears. Only lessons 1–5 let you wait safely before firing."
+                "From now on, all scissors counts as a loss—even before you fire. You cannot just wait for scissors to eat all the paper: that would be too easy! Watch the motion and keep a rock in play before the last paper disappears.",
+                "Keep a rock in play as the last paper disappears. Only lessons 1–5 let you recover from all scissors while you still have ammo."
             ]
         case 7:
             return ["Try hitting the lower scissors first. That gives you a rock in play while the upper scissors clear the paper."]
@@ -145,6 +146,7 @@ final class GameViewModel: ObservableObject {
     }
 
     func goToMenu() {
+        showingRockOptions = mode == .rock
         showTutorial = false
         phase = .menu
         randomLevel = nil

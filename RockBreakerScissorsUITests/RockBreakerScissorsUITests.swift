@@ -50,18 +50,20 @@ final class RockBreakerScissorsUITests: XCTestCase {
         app.buttons["Restart"].tap()
         XCTAssertTrue(app.staticTexts["Random 2"].exists)
         app.buttons["Menu"].tap()
-        app.buttons["Rock Mode"].tap()
         XCTAssertTrue(app.buttons["Random Levels"].exists)
+        XCTAssertTrue(app.buttons["All Modes"].exists)
+        app.buttons["All Modes"].tap()
+        XCTAssertTrue(app.buttons["Balance"].exists)
     }
 
     func testBetHasPreviewChoiceAndCountdown() {
         let app = XCUIApplication()
         app.launch()
         app.buttons["Bet"].tap()
-        XCTAssertTrue(app.staticTexts["Who will be last? Choose before they move."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Who will be last? Preview, then choose."].waitForExistence(timeout: 5))
         let arena = app.descendants(matching: .any)["Game Arena"].firstMatch
         XCTAssertTrue(arena.waitForExistence(timeout: 5))
-        let prompt = app.staticTexts["Who will be last? Choose before they move."]
+        let prompt = app.staticTexts["Who will be last? Preview, then choose."]
         XCTAssertGreaterThanOrEqual(prompt.frame.minY, arena.frame.maxY - 1)
         app.buttons["Paper"].tap()
         XCTAssertTrue(app.staticTexts["Your pick: Paper"].exists)

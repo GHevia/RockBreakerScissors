@@ -2,7 +2,6 @@ import SwiftUI
 
 struct MainMenuView: View {
     @EnvironmentObject var viewModel: GameViewModel
-    @State private var showingRockOptions = false
     @AppStorage("useDarkMode") private var useDarkMode: Bool = true
 
     var body: some View {
@@ -43,22 +42,22 @@ struct MainMenuView: View {
                 .font(.system(size: 24, weight: .bold, design: .rounded))
                 .multilineTextAlignment(.center)
 
-            Text(showingRockOptions ? "Turn everything into rock." : "Choose how to play.")
+            Text(viewModel.showingRockOptions ? "Turn everything into rock." : "Choose which mode to play in.")
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }
-        .overlay(alignment: .topTrailing) { Text("1.1").font(.caption).foregroundColor(.secondary) }
+        .overlay(alignment: .topTrailing) { Text("1.2").font(.caption).foregroundColor(.secondary) }
         .padding(.top, 24)
     }
 
     private var actionSection: some View {
         VStack(spacing: 14) {
-            if showingRockOptions {
-                Button("All Modes") { showingRockOptions = false }
+            if viewModel.showingRockOptions {
+                Button("All Modes") { viewModel.showingRockOptions = false }
                 Text("Rock Mode").font(.title2.bold())
                 rockActions
             } else {
-                modeButton("Rock Mode", detail: "Campaign, level select, and random challenges") { showingRockOptions = true }
+                modeButton("Rock Mode", detail: "Campaign, level select, and random challenges") { viewModel.showingRockOptions = true }
                 modeButton("Balance", detail: "Keep paper and scissors alive · Best: \(GameViewModel.timeLabel(viewModel.balanceBestTime))") {
                     viewModel.startBalanceGame()
                 }
@@ -158,6 +157,7 @@ struct MenuButtonLabel: View {
             .background(
                 RoundedRectangle(cornerRadius: 18)
                     .fill(Color.accentColor.opacity(0.22))
+                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.accentColor, lineWidth: 1.5))
             )
     }
 }

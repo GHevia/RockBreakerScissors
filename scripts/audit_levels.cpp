@@ -49,15 +49,16 @@ struct Sim {
         int counts[3]={};for(auto o:objects)++counts[o.type];
         if(counts[0]==int(objects.size()))return 1;
         if(counts[1]==int(objects.size()))return -1;
-        if(counts[2]==int(objects.size())&&(!(l.n>=1&&l.n<=5)||fired||ammo==0))return -1;
+        if(counts[2]==int(objects.size())&&(!(l.n>=1&&l.n<=5)||ammo==0))return -1;
         return 0;
     }
 };
-Result search(Level l,double w,double h) {
+Result search(Level l,double w,double h,int minFirstShot=0) {
     // Seeded policies try early rocks, safe delayed shots, and paper deliveries with backup rocks.
     mt19937 rng(l.n); uniform_real_distribution<double> unit(0,1);
     for(int attempt=0;attempt<540;++attempt) {
         Sim s(l,w,h); Result r; int next=attempt<36?30+(attempt%12)*30:(attempt-36)%24;
+        next=max(next,minFirstShot);
         for(int frame=0;frame<7200;++frame) {
             bool paper=false;for(auto o:s.objects)paper|=o.type==1;
             bool delivery = attempt >= 180;
@@ -81,26 +82,41 @@ Result search(Level l,double w,double h) {
     }
     return {};
 }
+bool revisedOpening(int n) {
+    const vector<int> levels={24,25,26,27,28,29,37,39,40,41,42,44,45,55,64,70,76,79,90,93,98};
+    return find(levels.begin(),levels.end(),n)!=levels.end();
+}
 int main(){
     cout.precision(17);
     int n;cin>>n;int wins=0,issues=0;
-    cout<<"level,width,height,objects,paper,scissors,rocks,ammo,launch_speed,radius,walls,overlaps,wall_overlaps,idle_loss_seconds,win_seconds,shots\n";
+    cout<<"level,width,height,objects,paper,scissors,rocks,ammo,launch_speed,radius,walls,overlaps,wall_overlaps,idle_loss_seconds,idle_win_seconds,single_shot_wins,single_shot_trials,win_seconds,shots\n";
     for(int k=0;k<n;++k){
         Level l;int no,nw;cin>>l.n>>l.ammo>>l.speed>>l.r>>no>>nw;
         for(int i=0;i<no;++i){Obj o;double angle,speed;cin>>o.type>>o.x>>o.y>>angle>>speed>>o.r;o.vx=cos(angle*M_PI/180)*speed;o.vy=sin(angle*M_PI/180)*speed;l.objects.push_back(o);}
         for(int i=0;i<nw;++i){Wall a;cin>>a.x>>a.y>>a.w>>a.h;l.walls.push_back(a);}
-        for(auto size:vector<pair<double,double>>{{320,568},{390,600},{768,900}}){
+        for(auto size:vector<pair<double,double>>{{320,400},{320,568},{390,600},{768,900}}){
             Sim initial(l,size.first,size.second);int overlaps=0,wallOverlaps=0,counts[3]={};
             for(auto o:initial.objects) {
                 ++counts[o.type];
                 for(auto a:initial.walls) if(abs(o.x-a.x)<a.w/2+o.r&&abs(o.y-a.y)<a.h/2+o.r)++wallOverlaps;
             }
             for(size_t i=0;i<initial.objects.size();++i)for(size_t j=i+1;j<initial.objects.size();++j){auto a=initial.objects[i],b=initial.objects[j];if(hypot(a.x-b.x,a.y-b.y)<=a.r+b.r)++overlaps;}
-            int idleLoss=-1;for(int f=0;f<180;++f)if(initial.step()==-1){idleLoss=f;break;}
-            auto result=search(l,size.first,size.second); wins+=result.won;issues+=(overlaps+wallOverlaps>0);
-            cout<<l.n<<','<<size.first<<','<<size.second<<','<<no<<','<<counts[1]<<','<<counts[2]<<','<<counts[0]<<','<<l.ammo<<','<<l.speed<<','<<l.r<<','<<nw<<','<<overlaps<<','<<wallOverlaps<<','<<(idleLoss<0?-1:idleLoss/60.)<<','<<(result.won?result.frame/60.:-1)<<",\"";
+            int idleLoss=-1,idleWin=-1;
+            for(int f=0;f<7200;++f) {
+                int state=initial.step();
+                if(state==-1){idleLoss=f;break;}
+                if(state==1){idleWin=f;break;}
+            }
+            int singleWins=0,singleTrials=0;
+            if(l.n>=99)for(int x=1;x<=9;x++)for(int y=1;y<=9;y++) {
+                Sim single(l,size.first,size.second);single.shoot(size.first*x/10,size.second*y/10);++singleTrials;
+                for(int f=0;f<7200;f++){int state=single.step();if(state){singleWins+=state==1;break;}}
+            }
+            auto result=search(l,size.first,size.second,revisedOpening(l.n)?180:0); wins+=result.won;issues+=(overlaps+wallOverlaps>0);
+            cout<<l.n<<','<<size.first<<','<<size.second<<','<<no<<','<<counts[1]<<','<<counts[2]<<','<<counts[0]<<','<<l.ammo<<','<<l.speed<<','<<l.r<<','<<nw<<','<<overlaps<<','<<wallOverlaps<<','<<(idleLoss<0?-1:idleLoss/60.)<<','<<(idleWin<0?-1:idleWin/60.)<<','<<singleWins<<','<<singleTrials<<','<<(result.won?result.frame/60.:-1)<<",\"";
             for(auto shot:result.shots)cout<<shot.frame<<':'<<shot.x<<':'<<shot.y<<';';cout<<'"'<<'\n';
         }
     }
-    cerr<<wins<<"/"<<n*3<<" layout/size combinations have a simulated winning sequence; "<<issues<<" have startup overlaps.\n";
+    cerr<<wins<<"/"<<n*4<<" layout/size combinations have a simulated winning sequence; "<<issues<<" have startup overlaps.\n";
+    return 0;
 }

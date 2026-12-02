@@ -16,6 +16,15 @@ final class GameScene: SKScene {
     var isGameplayPaused = false {
         didSet { if isGameplayPaused { lastUpdateTime = nil } }
     }
+    // Preview uses the real motion but never resolves a round or advances its timer.
+    var isBetPreviewing = false {
+        didSet {
+            if oldValue != isBetPreviewing {
+                resetBetPreview()
+            }
+        }
+    }
+    private var previewElapsed: CGFloat = 0
     var didTryLaunchWithoutAmmo: (() -> Void)?
 
     // MARK: - Private state
@@ -23,7 +32,6 @@ final class GameScene: SKScene {
     private var currentLevel: LevelDefinition?
     private var objectNodes: [SKSpriteNode] = []
     private var isShowingResult = false
-    private var hasLaunchedRock = false
 
     private var launcherPosition: CGPoint = .zero
     private var aimDots: [SKShapeNode] = []
@@ -127,11 +135,11 @@ final class GameScene: SKScene {
         wallNodes.removeAll()
         wallRects.removeAll()
         isShowingResult = false
-        hasLaunchedRock = false
         touchStartPoint = nil
 
         lastUpdateTime = nil
         survivalTime = 0
+        previewElapsed = 0
         if mode != .bet { setupLauncher() }
         setupWalls(level.walls)
         setupInitialObjects(level.initialObjects)
@@ -402,7 +410,6 @@ final class GameScene: SKScene {
         addChild(rockNode)
         objectNodes.append(rockNode)
 
-        hasLaunchedRock = true
         didUseAmmo?()
     }
 
@@ -447,7 +454,28 @@ final class GameScene: SKScene {
 
     // MARK: - Update loop
 
+    private func resetBetPreview() {
+        lastUpdateTime = nil
+        previewElapsed = 0
+        guard mode == .bet, let level = currentLevel else { return }
+        objectNodes.forEach { $0.removeFromParent() }
+        objectNodes.removeAll()
+        setupInitialObjects(level.initialObjects)
+    }
+
     override func update(_ currentTime: TimeInterval) {
+        if mode == .bet, isBetPreviewing, currentLevel != nil, size.width > 48, size.height > 72 {
+            let dt = CGFloat(lastUpdateTime.map { min(0.1, max(0, currentTime - $0)) } ?? 0) * 0.2
+            lastUpdateTime = currentTime
+            previewElapsed += dt
+            if previewElapsed >= 0.6 {
+                resetBetPreview()
+            } else {
+                moveObjects(dt: dt)
+                handleConversions()
+            }
+            return
+        }
         guard currentLevel != nil, !isGameplayPaused, !isShowingResult else {
             lastUpdateTime = nil
             return
@@ -672,9 +700,9 @@ final class GameScene: SKScene {
             return
         }
 
-        // Only the five lessons allow a scissors-only arena before the first shot.
-        let allowsScissors = currentLevel?.allowsScissorsBeforeFirstShot ?? false
-        if scissorsCount == objectNodes.count && (!allowsScissors || hasLaunchedRock || !(canLaunchRock?() ?? true)) {
+        // Lessons 1–5 remain forgiving after shots and on replay while ammo remains.
+        let allowsScissors = currentLevel?.allowsScissorsWithAmmo ?? false
+        if scissorsCount == objectNodes.count && (!allowsScissors || !(canLaunchRock?() ?? true)) {
             isShowingResult = true
             onLose?(.scissors)
             return

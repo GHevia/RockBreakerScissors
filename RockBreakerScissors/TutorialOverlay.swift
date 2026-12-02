@@ -29,14 +29,15 @@ struct TutorialOverlay: View {
             HStack {
                 Button(isLastStep ? "Play" : "Next", action: onNext)
                     .font(.headline.bold())
-                    .padding(.vertical, 8)
+                    .buttonStyle(TutorialButtonStyle())
 
                 Spacer()
 
                 Button("Skip") {
                     onSkip()
                 }
-                .font(.caption.bold())
+                .font(.headline.bold())
+                .buttonStyle(TutorialButtonStyle())
             }
         }
         .padding(14)
@@ -46,5 +47,17 @@ struct TutorialOverlay: View {
         .cornerRadius(14)
         .padding(.horizontal, 16)
         .padding(.bottom, 16)
+    }
+}
+
+private struct TutorialButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundColor(.white)
+            .padding(.horizontal, 16)
+            .frame(minHeight: 44)
+            .background(Color.white.opacity(configuration.isPressed ? 0.25 : 0.08))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white.opacity(0.85), lineWidth: 1.5))
+            .cornerRadius(10)
     }
 }

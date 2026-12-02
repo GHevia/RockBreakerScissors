@@ -154,9 +154,9 @@ struct GameView: View {
     }
 
     private var betBar: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 8) {
             Text(viewModel.betChoice.map { "Your pick: \($0.displayName.capitalized)" }
-                 ?? "Who will be last? Choose before they move.")
+                 ?? "Who will be last? Preview, then choose.")
                 .font(.subheadline.bold())
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -165,13 +165,15 @@ struct GameView: View {
                 ForEach([ObjectType.rock, .paper, .scissors], id: \.self) { type in
                     Button { viewModel.chooseBet(type) } label: {
                         HStack(spacing: 4) {
-                            Image(type.assetName).resizable().scaledToFit().frame(width: 20, height: 20)
-                            Text(type.displayName.capitalized).font(.subheadline)
+                            Image(type.assetName).resizable().scaledToFit().frame(width: 24, height: 24)
+                            Text(type.displayName.capitalized).font(.subheadline.bold())
                                 .lineLimit(1).minimumScaleFactor(0.8)
                         }
-                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                        .frame(maxWidth: .infinity).padding(.vertical, 10)
+                        .frame(minHeight: 44)
                         .background(Color.accentColor.opacity(viewModel.betChoice == type ? 0.3 : 0.1))
                         .cornerRadius(10)
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.accentColor, lineWidth: 1.5))
                     }
                     .buttonStyle(PlainButtonStyle())
                     .disabled(viewModel.phase != .betting)
@@ -244,7 +246,7 @@ struct GameView: View {
                 largeButton(title: "Replay Level") { viewModel.restartLevel() }
             }
 
-            largeButton(title: "Main Menu") {
+            largeButton(title: viewModel.mode == .rock ? "Rock Mode Menu" : "Main Menu") {
                 viewModel.goToMenu()
             }
         }
@@ -293,6 +295,7 @@ struct GameView: View {
     }
 
     private func refreshPause() {
+        scene.isBetPreviewing = viewModel.mode == .bet && viewModel.phase == .betting && scenePhase == .active
         scene.isGameplayPaused = viewModel.showTutorial || viewModel.phase != .playing || scenePhase != .active
     }
 
@@ -340,6 +343,7 @@ struct GameView: View {
                 .padding(.vertical, 10)
                 .background(.thinMaterial)
                 .cornerRadius(16)
+                .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.accentColor, lineWidth: 1.5))
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -357,6 +361,7 @@ struct GameView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 16)
                         .fill(fill)
+                        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.primary.opacity(0.65), lineWidth: 1.5))
                 )
         }
         .buttonStyle(PlainButtonStyle())

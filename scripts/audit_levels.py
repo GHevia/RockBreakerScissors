@@ -38,7 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=ROOT / 'RockBreakerScissors/LevelDefinition.swift')
     parser.add_argument('--report', type=Path, default=ROOT / 'level-audit.csv')
-    parser.add_argument('--check', action='store_true', help='Fail if a win is missing, a startup overlap exists, or a layout loses immediately at startup')
+    parser.add_argument('--check', action='store_true', help='Fail if a win is missing, a startup overlap exists, or a layout loses immediately at startup, or a revised opening/finale regresses')
     parser.add_argument('--update-test-sequences', action='store_true', help='Refresh embedded SpriteKit replay sequences after a successful audit')
     args = parser.parse_args()
     levels = parse_levels(args.source.read_text())
@@ -59,6 +59,22 @@ def main():
     rows = list(csv.DictReader(io.StringIO(result.stdout)))
     passed = all(float(r['win_seconds']) >= 0 and int(r['overlaps']) == 0
                  and int(r['wall_overlaps']) == 0 and float(r['idle_loss_seconds']) != 0 for r in rows)
+    revised_openings = {24, 25, 26, 27, 28, 29, 37, 39, 40, 41, 42, 44, 45, 55, 64, 70, 76, 79, 90, 93, 98}
+    regressions = []
+    for row in rows:
+        number = int(row['level'])
+        if number != 38 and float(row['idle_win_seconds']) >= 0:
+            regressions.append(f"Level {number} at {row['width']}x{row['height']}: unintended no-input win")
+        if number in revised_openings:
+            loss = float(row['idle_loss_seconds'])
+            first_shot = int(row['shots'].split(':')[0]) if row['shots'] else -1
+            if (0 <= loss < 6 or float(row['idle_win_seconds']) >= 0 or first_shot < 180):
+                regressions.append(f"Level {number} at {row['width']}x{row['height']}: opening regression")
+        if number >= 99 and (float(row['idle_win_seconds']) >= 0 or int(row['single_shot_wins']) > int(row['single_shot_trials']) * 0.25):
+            regressions.append(f"Level {number} at {row['width']}x{row['height']}: finale too easy")
+    passed = passed and not regressions
+    for regression in regressions:
+        print(regression)
     if args.update_test_sequences:
         if not passed:
             raise SystemExit('Replay fixtures were not updated because the audit has unresolved cases')
@@ -68,7 +84,7 @@ def main():
         content += marker + '\nprivate let campaignWinningSequences = """\n'
         content += '\n'.join(','.join(r[key] for key in ['level', 'width', 'height', 'shots']) for r in rows)
         test.write_text(content + '\n"""\n')
-        print('Updated 300 SpriteKit replay sequences')
+        print(f'Updated {len(rows)} SpriteKit replay sequences')
     if args.check and not passed:
         raise SystemExit('Audit has unresolved cases; see the CSV (a failed search is not proof of impossibility)')
 
