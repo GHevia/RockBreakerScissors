@@ -448,6 +448,10 @@ final class RockBreakerScissorsTests: XCTestCase {
                 XCTAssertTrue((mode == .bet ? 6...11 : 6...12).contains(level.initialObjects.count))
                 XCTAssertTrue(level.initialObjects.allSatisfy { $0.radius == 18 })
                 XCTAssertEqual(level.launchedRockRadius, 18)
+                let expectedSpeed: CGFloat = mode == .balance ? 70 : 130
+                for object in level.initialObjects {
+                    XCTAssertEqual(object.velocity.length, expectedSpeed, accuracy: 0.001)
+                }
                 XCTAssertTrue(level.initialObjects.contains { $0.type == .paper })
                 XCTAssertTrue(level.initialObjects.contains { $0.type == .scissors })
                 XCTAssertTrue(level.initialObjects.contains { $0.type == .rock })

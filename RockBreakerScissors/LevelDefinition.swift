@@ -1672,7 +1672,7 @@ extension LevelLibrary {
 
 
 extension LevelLibrary {
-    /// Continuous random positions, independently random directions and speeds.
+    /// Continuous random positions and directions, with a shared speed per mode.
     /// Rejection sampling leaves room between objects even on a compact 320x252 arena.
     static func modeLevel<R: RandomNumberGenerator>(for mode: GameMode, using generator: inout R) -> LevelDefinition {
         let count = Int.random(in: mode == .bet ? 6...11 : 6...12, using: &generator)
@@ -1691,7 +1691,7 @@ extension LevelLibrary {
             })
             objects.append(InitialObjectDefinition(type: type, xPercent: point.x, yPercent: point.y,
                                                    angleDegrees: CGFloat.random(in: 0..<360, using: &generator),
-                                                   speed: mode == .balance ? 70 : CGFloat.random(in: 80...180, using: &generator), radius: 18))
+                                                   speed: mode == .balance ? 70 : 130, radius: 18))
         }
         return LevelDefinition(levelNumber: 0, startingAmmo: 0, launchSpeed: mode == .balance ? 70 : 200,
                                launchedRockRadius: 18, initialObjects: objects)

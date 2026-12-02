@@ -83,7 +83,7 @@ time, and saves its best separately from campaign progress. New Round
 skips the description.
 
 Bet starts with all three types, 6–11 objects, radius 18, random directions,
-and independent speeds of 80–180. The footer has larger, outlined choices
+and a shared speed of 130 points/second. The footer has larger, outlined choices
 with at least 44-point targets. Until a pick, the arena loops the first
 0.6 simulated seconds at 20% speed (about three seconds per loop), using
 the real movement, walls, and conversions without resolving or scoring.
